@@ -1,0 +1,145 @@
+/* 소설판 표지 전용 레이아웃 — 기본 / 다크 통합 대응 */
+main.cover-main{
+  max-width:58rem;
+  margin:0 auto;
+  padding:3rem 1.75rem 5.5rem;
+  transition:margin .22s ease;
+}
+@media (min-width:78rem){
+  body.toc-open main.cover-main{
+    margin-left:calc(17.5rem + (100vw - 17.5rem - 58rem)/2);
+  }
+}
+
+/* 상단 2단 히어로 (좌: 3:4 양장본 커버 목업, 우: 서지 정보 & 읽기 CTA) */
+.cover-hero{
+  display:grid;
+  grid-template-columns:minmax(220px,312px) 1fr;
+  gap:3.2rem;align-items:center;
+  padding-bottom:3.25rem;
+  border-bottom:1px solid var(--line);
+}
+
+/* 3:4 양장본 북재킷 목업 */
+.jacket{
+  position:relative;aspect-ratio:3/4;
+  border-radius:4px 10px 10px 4px;overflow:hidden;
+  background:#101622;
+  box-shadow:0 24px 52px rgba(17,22,34,.28),0 6px 16px rgba(17,22,34,.18),inset 10px 0 18px rgba(0,0,0,.38);
+  border:1px solid rgba(255,255,255,.08);
+}
+html[data-theme="dark"] .jacket{
+  box-shadow:0 28px 64px rgba(0,0,0,.68),0 6px 18px rgba(0,0,0,.48),inset 10px 0 18px rgba(0,0,0,.48);
+  border-color:rgba(255,255,255,.12);
+}
+.jacket::before{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:14px;
+  background:linear-gradient(90deg,rgba(255,255,255,.14) 0%,rgba(0,0,0,.22) 38%,rgba(255,255,255,.08) 65%,transparent 100%);
+  z-index:3;pointer-events:none;
+}
+.jacket::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(20,38,52,.44) 0%,rgba(20,38,52,.32) 34%,rgba(20,38,52,0) 50%);
+}
+.jacket-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.jacket-overlay{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  padding:6.5% 9.5% 9% 12%;color:#faf6ee;text-align:center;
+}
+.jacket-top{display:flex;flex-direction:column;align-items:center}
+/* 표지 위 텍스트 전체를 MaruBuri 서체로 통일 */
+.jacket-label{font-family:var(--font-serif);font-size:.7rem;font-weight:400;letter-spacing:.34em;color:#f3d5a0;margin:0 0 .45rem;text-shadow:0 1px 8px rgba(10,18,26,.65)}
+.jacket-title{font-family:var(--font-serif);font-size:clamp(1.22rem,1.78vw,1.46rem);font-weight:700;line-height:1.3;letter-spacing:-.025em;margin:0;color:#fffdf7;text-shadow:0 2px 14px rgba(10,18,26,.72);word-break:keep-all}
+.jacket-rule{width:2rem;height:1px;background:linear-gradient(90deg,transparent,#f3d5a0,transparent);margin:.52rem auto .48rem}
+/* 표지 오른쪽 위, 어두운 하늘 자리에 세로로 흘려 쓴 지은이. 작고 옅게 둔다. */
+.jacket-author{position:absolute;top:6.5%;right:6.5%;margin:0;writing-mode:vertical-rl;font-family:var(--font-serif);font-size:.6rem;font-weight:400;letter-spacing:.34em;line-height:1;color:rgba(251,246,234,.74);text-shadow:0 1px 6px rgba(10,18,26,.7)}
+.jacket-author span{font-size:.54rem;letter-spacing:.3em;color:rgba(243,213,160,.7);margin-top:.5em}
+.jacket-sub{font-family:var(--font-serif);font-size:.71rem;font-weight:400;line-height:1.48;letter-spacing:-.01em;color:#fbf6ea;margin:0;word-break:keep-all;text-shadow:0 1px 10px rgba(10,18,26,.88)}
+
+/* 우측 서지 메타 & CTA */
+.cover-info{display:flex;flex-direction:column;align-items:flex-start}
+.cover-eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-family:var(--font-sans);font-size:.78rem;font-weight:700;letter-spacing:.1em;
+  color:var(--accent);background:var(--accent-soft);
+  padding:.3rem .78rem;border-radius:999px;margin:0 0 1.1rem;
+}
+.cover-info h1{
+  font-family:var(--font-serif);
+  font-size:clamp(1.95rem,3.2vw,2.55rem);font-weight:700;line-height:1.28;
+  margin:0 0 .85rem;letter-spacing:-.025em;color:var(--fg);
+}
+.cover-byline{
+  font-family:var(--font-sans);font-size:.96rem;font-weight:600;color:var(--fg);
+  margin:0 0 1.35rem;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;
+}
+.cover-byline .role{font-weight:400;color:var(--mute)}
+.cover-lead{font-family:var(--font-serif);font-size:1.1rem;font-weight:700;line-height:1.72;color:var(--fg);margin:0 0 .95rem}
+.cover-blurb{font-family:var(--font-sans);font-size:.93rem;line-height:1.8;color:var(--mute);margin:0 0 1.85rem}
+.cover-actions{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;width:100%}
+.cta-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  font-family:var(--font-sans);font-size:.94rem;font-weight:700;
+  color:var(--accent-fg);background:var(--accent);
+  padding:.78rem 1.55rem;border-radius:.55rem;text-decoration:none;
+  transition:transform .15s,filter .15s,box-shadow .15s;
+  box-shadow:0 6px 18px rgba(138,75,42,.22);
+}
+html[data-theme="dark"] .cta-primary{box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.cta-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.cta-secondary{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-sans);font-size:.9rem;font-weight:600;
+  color:var(--fg);background:transparent;
+  border:1px solid var(--line);padding:.74rem 1.25rem;border-radius:.55rem;
+  text-decoration:none;transition:border-color .15s,color .15s,background-color .15s;
+}
+.cta-secondary:hover{border-color:var(--accent);color:var(--accent);background:var(--card)}
+.cover-resume-wrap{width:100%;margin-top:1.15rem}
+
+/* 목차 섹션 */
+.toc-section{margin-top:3rem}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.15rem;flex-wrap:wrap}
+.section-head h2{font-family:var(--font-serif);margin:0;padding:0;border:0;font-size:1.3rem;letter-spacing:-.02em}
+.section-stats{font-family:var(--font-sans);font-size:.84rem;color:var(--mute)}
+.cover-contents{display:grid;grid-template-columns:1fr 1fr;gap:.15rem 2.4rem;margin:0 0 3rem}
+.cover-contents li{display:flex;align-items:center;gap:.65rem;border-bottom:1px solid var(--line)}
+.cover-contents a{flex:1;padding:.85rem .25rem;font-family:var(--font-serif);font-size:.98rem}
+.cover-contents .ch-num{font-family:var(--font-sans);font-size:.76rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;min-width:1.45rem;flex-shrink:0}
+.cover-contents .ch-time{font-family:var(--font-sans);font-size:.8rem;color:var(--mute);font-variant-numeric:tabular-nums;flex-shrink:0}
+
+/* 판권·저작권 고지 푸터 */
+.colophon{
+  margin-top:2.5rem;padding:1.4rem 0 0;
+  border-top:1px solid var(--line);
+  font-family:var(--font-sans);display:flex;flex-direction:column;gap:.85rem;
+}
+.colophon-info{margin:0;display:flex;flex-wrap:wrap;gap:.4rem 2.4rem}
+.colophon-info div{display:flex;align-items:baseline;gap:.7rem}
+.colophon-info dt{font-size:.76rem;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.colophon-info dd{margin:0;font-size:.92rem;font-weight:600;color:var(--fg)}
+.colophon-meta{margin:0;font-size:.84rem;color:var(--mute);line-height:1.6}
+.colophon-notice{margin:0;font-size:.84rem;color:var(--fg);font-weight:600;line-height:1.65}
+.colophon-copy{margin:0;font-size:.79rem;color:var(--mute);line-height:1.65}
+
+/* 태블릿 반응형 */
+@media (max-width:860px){
+  main.cover-main{padding:2.3rem 1.4rem 4.5rem}
+  .cover-hero{grid-template-columns:minmax(190px,240px) 1fr;gap:2.2rem;padding-bottom:2.6rem}
+  .cover-contents{grid-template-columns:1fr;gap:0}
+}
+
+/* 모바일 반응형 */
+@media (max-width:680px){
+  main.cover-main{padding:1.75rem 1.1rem 4rem}
+  .cover-hero{grid-template-columns:1fr;gap:1.85rem;text-align:center;padding-bottom:2.2rem}
+  .jacket{width:min(248px,72vw);margin:0 auto}
+  .cover-info{align-items:center}
+  .cover-byline{justify-content:center}
+  .cover-actions{justify-content:center}
+  .cta-primary,.cta-secondary{flex:1 1 auto;min-width:8.5rem}
+  .cover-blurb{text-align:left}
+  .colophon{padding:1.2rem 0 0}
+}
